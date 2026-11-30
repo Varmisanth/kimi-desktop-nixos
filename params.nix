@@ -1,10 +1,10 @@
 {
   desktop = {
-    hash = "sha256-za8ktZkYN5zX4/U58ENPuvv5KwSXlooLryoi3LfwPjk=";
-    version = "3.2.26";
+    hash = "sha256-PwSoifBL9mxEtYt79GkkoSEHYvUzm8KQV3/jM3KKJrw=";
+    version = "3.2.30";
   };
   webbridge = {
-    hash = "sha256-UqImG6IcH7kuxSyQ3cep0cmL4BOnKr9oDPp8ggKickE=";
-    version = "2.0.33";
+    hash = "sha256-9F790vc2tWqY0DTYFOvdjpFZ9nYDJ6z6gKN4BfwQid4=";
+    version = "2.0.37";
   };
 }
