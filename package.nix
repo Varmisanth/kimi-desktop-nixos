@@ -19,6 +19,7 @@
   gnused,
   google-chrome,
   makeWrapper,
+  restic,
 }:
 let
   params = import ./params.nix;
@@ -73,7 +74,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     asar extract $TMPDIR/app64/resources/app.asar $out/share/kimi-desktop/app
     rm -rf $out/share/kimi-desktop/app/out/native
     mkdir -p $TMPDIR/daimon
-    tar xzf $TMPDIR/app64/resources/resources/daimon-bundle.tar.gz -C $TMPDIR/daimon
+    tar xzf $TMPDIR/app64/resources/resources/daimon-core.tar.gz -C $TMPDIR/daimon
     mv $TMPDIR/daimon $out/share/kimi-desktop/daimon
     pushd $out/share/kimi-desktop/daimon > /dev/null
     rm -rf runtime
@@ -102,6 +103,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail '@NODE@' '${lib.getExe nodejs_24}' \
       --replace-fail '@STAMP@' '${finalAttrs.version}-electron-${electron.version}' \
       --replace-fail '@CERT_FILE@' '${certFile}' \
+      --replace-fail '@RESTIC@' '${lib.getExe restic}' \
       --replace-fail '@LIBSTDCPP@' '${libstdcpp}'
     chmod 755 $out/bin/kimi-desktop
     wrapProgram $out/bin/kimi-desktop --prefix PATH : ${lib.makeBinPath [ coreutils ]}
